@@ -19,6 +19,7 @@ a{color:var(--red2)}
 .tabs{display:flex;gap:4px}
 .tabs a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px;opacity:.85;display:flex;align-items:center;gap:6px}
 .tabs a.on{background:#fff;color:var(--red);opacity:1}
+.badge[hidden]{display:none}
 .badge{background:var(--gold);color:#2a1d17;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 6px}
 @media(max-width:560px){.brand{font-size:19px}.tabs{width:100%;justify-content:space-between;padding-bottom:8px}.tabs a{padding:7px 10px;font-size:14px}}
 

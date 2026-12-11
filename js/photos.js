@@ -44,7 +44,7 @@ const WIKI={
 "pe-chicha-morada":"Chicha morada"};
 const API="https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&";
 const OK_HOST=/^https:\/\/(upload|thumb)\.wikimedia\.org\//;
-const CK="yilbasi-foto-v2",TTL=30*864e5,MISS=3*864e5;
+const CK="yilbasi-foto-v3",TTL=30*864e5,MISS=3*864e5;
 let cache={};try{cache=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){}
 const saveC=()=>{try{localStorage.setItem(CK,JSON.stringify(cache))}catch(e){}};
 const own=new Map(),listeners=[];
@@ -63,18 +63,25 @@ async function batch(ids){
   for(const r of q.redirects||[])for(const t in fin)if(fin[t]===r.from)fin[t]=r.to;
   const pages={};for(const p of q.pages||[])pages[p.title]=p;
   const now=Date.now();
+  const norm={};for(const n of q.normalized||[])norm[n.from]=n.to;
   for(const id of ids){const p=pages[fin[WIKI[id]]];const u=p&&p.thumbnail&&p.thumbnail.source;
-    cache[id]=u&&OK_HOST.test(u)?{u,f:p.pageimage||"",t:now}:{none:1,t:now};}
+    cache[id]=u&&OK_HOST.test(u)?{u,f:p.pageimage||"",t:now,r:fin[WIKI[id]]!==(norm[WIKI[id]]||WIKI[id])?1:0}:{none:1,t:now};}
 }
+// Aynı fotoğraf birden çok yemeğe düşerse (madde başka bir maddeye yönleniyorsa) yalnızca kendi maddesi olan yemek alır.
+function dedupe(){const by={};for(const id in cache){const c=cache[id];if(c&&c.u)(by[c.u]=by[c.u]||[]).push(id)}
+  for(const ids of Object.values(by)){if(ids.length<2)continue;const keep=ids.find(id=>!cache[id].r)||ids[0];
+    for(const id of ids)if(id!==keep)cache[id]={none:1,t:cache[id].t}}}
 async function loadAll(){
   const now=Date.now();
   const need=Object.keys(WIKI).filter(id=>{if(!WIKI[id])return false;const c=cache[id];return !c||(c.u?now-c.t>TTL:now-c.t>MISS)});
+  dedupe();
   if(!need.length){state="ok";emit(null);return}
   state="loading";emit(null);
   let failed=0;
   for(let i=0;i<need.length;i+=50){
-    try{await batch(need.slice(i,i+50));saveC();paintAll()}catch(e){failed++}
+    try{await batch(need.slice(i,i+50));dedupe();saveC();paintAll()}catch(e){failed++}
   }
+  dedupe();saveC();
   state=failed&&failed*50>=need.length?"blocked":"ok";emit(null);paintAll();
 }
 // Fotoğrafın sahibi ve lisansı: tarif açılınca bir kez sorulur.
