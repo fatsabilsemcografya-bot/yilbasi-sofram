@@ -1,6 +1,6 @@
 # Yılbaşı Sofram
 
-Dünya mutfaklarından 247 meze, rakı, şarap ve bira eşlikçisi, salata, köfte, kebap, börek, yaratıcı hamur işi, milföy, ana yemek, tatlı ve içecek tarifiyle yılbaşı sofrası kurma uygulaması.
+Dünya mutfaklarından 290 meze, rakı, şarap ve bira eşlikçisi, salata, köfte, kebap, börek, yaratıcı hamur işi, milföy, ana yemek, tatlı ve içecek tarifiyle yılbaşı sofrası kurma uygulaması. Sosyal medyada yayılan yılbaşı tarifleri de ayrı bir grupta.
 
 - Her yemekten adet adet seç (1 adet köfte, 3 kaşık haydari, 2 dilim börek) ve karışık tabaklar kur.
 - Her tabağa ad ver, kaç tane hazırlayacağını yaz, tabağı kopyala ya da sil.
