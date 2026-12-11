@@ -1,6 +1,6 @@
 # Yılbaşı Sofram
 
-Dünya mutfaklarından 329 meze, rakı, şarap ve bira eşlikçisi, salata, köfte, kebap, börek, yaratıcı hamur işi, milföy, ana yemek, tatlı ve içecek tarifiyle yılbaşı sofrası kurma uygulaması. Sosyal medyada yayılan yılbaşı tarifleri de ayrı bir grupta. Şeflerden, yeni nesil meyhanelerden ve yöresel mutfaklardan ilham alan tariflerde ilham kaynağı tarifin içinde yazar.
+Dünya mutfaklarından 396 meze, rakı, şarap ve bira eşlikçisi, salata, köfte, kebap, börek, yaratıcı hamur işi, milföy, ana yemek, tatlı ve içecek tarifiyle yılbaşı sofrası kurma uygulaması. Sosyal medyada yayılan yılbaşı tarifleri de ayrı bir grupta. Şeflerden, yeni nesil meyhanelerden ve yöresel mutfaklardan ilham alan tariflerde ilham kaynağı tarifin içinde yazar. Altı kıtada Google Haritalar'da en çok yorum alan meyhane, taverna, cantina ve pub'ların menülerinden evde yapılabilecek yemekler de "Dünyanın ünlü meyhanelerinden" grubunda.
 
 - Her yemekten adet adet seç (1 adet köfte, 3 kaşık haydari, 2 dilim börek) ve karışık tabaklar kur.
 - Her tabağa ad ver, kaç tane hazırlayacağını yaz, tabağı kopyala ya da sil.
