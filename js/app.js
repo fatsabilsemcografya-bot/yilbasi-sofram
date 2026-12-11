@@ -21,6 +21,7 @@ const UID={"tr-yaprak-sarma":["adet",5],"jp-maki-sushi":["adet",4],"jp-edamame":
   "gr-moussaka":["dilim",1],"tr-sigara-boregi":["adet",3],"tr-pacanga-boregi":["adet",2],"tr-cig-borek":["adet",1],"tr-gozleme":["adet",1],
   "ma-pastilla":["dilim",1],"tr-baklava":["dilim",3],"fr-palmier":["adet",3],"gr-loukoumades":["adet",5],"es-churros-con-chocolate":["adet",3],
   "in-gulab-jamun":["adet",2],"jp-dorayaki":["adet",1],"it-tiramisu":["dilim",1],"fr-mille-feuille":["dilim",1],"ru-pelmeni":["adet",8]};
+if(typeof EXTRA_UID!=="undefined")Object.assign(UID,EXTRA_UID);
 const unit=x=>UID[x.id]||UG[x.g[0]]||(x.t==="icecek"?["bardak",1]:["porsiyon",1]);
 const amt=(x,q)=>q+" "+unit(x)[0];
 
@@ -177,7 +178,7 @@ function openSheet(id){const x=byId[id];if(!x)return;sheetId=id;lastFocus=docume
   const sv=servings(x);sheetP=sv?Math.max(1,Math.round(sv*2)/2):x.k;
   $("#sheetbody").innerHTML=`<div class="shpic" data-pic="${x.id}"></div><p class="credit" id="credit"></p>
   <div class="shin"><p class="kicker">${meta(x)} · ${esc((GRP[x.g[0]]||{}).ad||TYPES[x.t])}</p>
-  <h2 id="sh-title">${esc(x.n)}</h2>${lc(x.o)!==lc(x.n)?`<p class="orig">${esc(x.o)}</p>`:""}
+  <h2 id="sh-title">${esc(x.n)}</h2>${lc(x.o)!==lc(x.n)?`<p class="orig">${esc(x.o)}</p>`:""}${typeof INSPIRE!=="undefined"&&INSPIRE[x.id]?`<p class="insp">İlham: ${esc(INSPIRE[x.id])}</p>`:""}
   <div class="shadd"><span>“<span id="shplate"></span>” tabağında:</span><div class="stepwrap" data-step="${x.id}">${stepHTML(x)}</div></div>
   <div class="inghead"><h3>Malzemeler</h3><div class="stepper on sm"><button type="button" data-act="sp" data-d="-1" aria-label="Bir kişi az">−</button><span class="sv" id="shk"></span><button type="button" data-act="sp" data-d="1" aria-label="Bir kişi fazla">+</button></div></div>
   <p class="sub" id="shnote"></p><ul class="ing" id="shing"></ul>

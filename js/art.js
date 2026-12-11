@@ -63,6 +63,7 @@ const T={
 "es-sangria":["drink","wine","orange"],"lb-limonana":["drink","#c9e27a","mint"],"ma-moroccan-mint-tea":["drink","tea","mint",1],"ru-kompot":["drink","#b5304a","berry"],
 "in-masala-chai":["drink","#c9905a","#7a4a2a",2],"mx-agua-de-jamaica":["drink","berry","#8fc04a"],"pe-chicha-morada":["drink","#4a1a4a","#f2c94a"]
 };
+if(typeof EXTRA_ART!=="undefined")Object.assign(T,EXTRA_ART);
 function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
 function sh(hex,a){hex=C(hex);let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return"#"+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
 const f1=v=>Math.round(v*10)/10;

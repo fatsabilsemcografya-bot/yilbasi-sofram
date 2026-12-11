@@ -42,6 +42,7 @@ const WIKI={
 "jp-dorayaki":"Dorayaki","th-mango-sticky-rice":"Mango sticky rice","es-sangria":"Sangria","lb-limonana":"Limonana",
 "ma-moroccan-mint-tea":"Maghrebi mint tea","ru-kompot":"Kompot","in-masala-chai":"Masala chai","mx-agua-de-jamaica":"Agua de Jamaica",
 "pe-chicha-morada":"Chicha morada"};
+if(typeof EXTRA_WIKI!=="undefined")Object.assign(WIKI,EXTRA_WIKI);
 const API="https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&";
 const OK_HOST=/^https:\/\/(upload|thumb)\.wikimedia\.org\//;
 const CK="yilbasi-foto-v3",TTL=30*864e5,MISS=3*864e5;
