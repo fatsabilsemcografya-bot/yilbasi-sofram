@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const lc=s=>String(s).toLocaleLowerCase("tr");
 const byId=Object.fromEntries(DISHES.map(x=>[x.id,x]));
 const GRP={};for(const s of SECTIONS)for(const [k,[ad,ids]] of Object.entries(s.gr))GRP[k]={ad,sec:s.k,ids:ids.split(" ").filter(id=>byId[id])};
-const SEC_AD={meze:"Mezeler",et:"Et yemekleri",hamurisi:"Börek ve hamur işi",sebze:"Etsiz, salata, pilav",tatli:"Tatlı ve içecek"};
+const SEC_AD={meze:"Mezeler",hamurisi:"Hamur işleri",tavuk:"Tavuklar",et:"Etler",deniz:"Deniz ürünleri",diger:"Pilav, tatlı ve içecek"};
 
 // --- Birimler: bir kişiye kaç adet/kaşık/dilim düşer ---
 const UG={yogurt:["kaşık",3],ezme:["kaşık",3],zeytinyagli:["kaşık",3],deniz:["porsiyon",1],kofmeze:["adet",3],borek:["adet",3],
@@ -22,7 +22,7 @@ const UID={"tr-yaprak-sarma":["adet",5],"jp-maki-sushi":["adet",4],"jp-edamame":
   "ma-pastilla":["dilim",1],"tr-baklava":["dilim",3],"fr-palmier":["adet",3],"gr-loukoumades":["adet",5],"es-churros-con-chocolate":["adet",3],
   "in-gulab-jamun":["adet",2],"jp-dorayaki":["adet",1],"it-tiramisu":["dilim",1],"fr-mille-feuille":["dilim",1],"ru-pelmeni":["adet",8]};
 if(typeof EXTRA_UID!=="undefined")Object.assign(UID,EXTRA_UID);
-const unit=x=>UID[x.id]||UG[x.g[0]]||(x.t==="icecek"?["bardak",1]:["porsiyon",1]);
+const unit=x=>UID[x.id]||UG[x.og||x.g[0]]||(x.t==="icecek"?["bardak",1]:["porsiyon",1]);
 const amt=(x,q)=>q+" "+unit(x)[0];
 
 // --- Durum ---
